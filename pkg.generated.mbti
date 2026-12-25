@@ -1,0 +1,172 @@
+// Generated file, DON'T EDIT IT
+package "layooo-lyers/ris"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn deduplicate(RisDocument) -> RisDocument
+
+pub fn filter_records(RisDocument, RecordFilter) -> Array[RisRecord]
+
+pub fn find_duplicates(RisDocument) -> Array[DuplicateGroup]
+
+pub fn format_ris(RisDocument) -> String
+
+pub fn is_valid_doi(String) -> Bool
+
+pub fn is_valid_issn_or_isbn(String) -> Bool
+
+pub fn normalize_doi(String) -> String
+
+pub fn parse(String) -> ParseResult
+
+pub fn parse_and_validate(String) -> ParseResult
+
+pub fn parse_ris_date(String) -> RisDate?
+
+pub fn summarize_by_type(RisDocument) -> Array[TypeCount]
+
+pub fn summarize_by_year(RisDocument) -> Array[YearCount]
+
+pub fn summarize_keywords(RisDocument) -> Array[KeywordCount]
+
+pub fn to_bibtex(RisDocument) -> String
+
+pub fn to_csl_json(RisDocument) -> String
+
+pub fn to_csv(RisDocument) -> String
+
+pub fn validate(RisDocument) -> Array[Diagnostic]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Diagnostic {
+  severity : Severity
+  code : String
+  line : Int32
+  message : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DuplicateGroup {
+  reason : String
+  key : String
+  indices : Array[Int32]
+  lines : Array[Int32]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ExtraTag {
+  tag : String
+  value : String
+  line : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct KeywordCount {
+  keyword : String
+  count : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ParseResult {
+  document : RisDocument
+  diagnostics : Array[Diagnostic]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RecordFilter {
+  ref_type : RefType?
+  author_contains : String?
+  title_contains : String?
+  keyword : String?
+  year_from : Int32?
+  year_to : Int32?
+  has_doi : Bool?
+}
+pub fn RecordFilter::all() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RefType {
+  JOUR
+  CONF
+  CPAPER
+  BOOK
+  CHAP
+  THES
+  RPRT
+  ELEC
+  PREPRINT
+  PAT
+  STD
+  GEN
+  Unknown(String)
+}
+pub fn RefType::to_bibtex_type(Self) -> String
+pub fn RefType::to_code(Self) -> String
+pub fn RefType::to_csl_type(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RisDate {
+  year : Int32
+  month : Int32?
+  day : Int32?
+  raw : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RisDocument {
+  records : Array[RisRecord]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RisRecord {
+  ref_type : RefType
+  title : String
+  secondary_title : String
+  authors : Array[String]
+  editors : Array[String]
+  date : RisDate?
+  journal : String
+  volume : String
+  issue : String
+  start_page : String
+  end_page : String
+  doi : String
+  issn_isbn : Array[String]
+  keywords : Array[String]
+  abstract_text : String
+  urls : Array[String]
+  publisher : String
+  place : String
+  language : String
+  notes : Array[String]
+  extra_tags : Array[ExtraTag]
+  start_line : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Severity {
+  Error
+  Warning
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TypeCount {
+  ref_type : RefType
+  count : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct YearCount {
+  year : Int32
+  count : Int32
+}
+
+// Type aliases
+
+// Traits
