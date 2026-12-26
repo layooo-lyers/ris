@@ -128,7 +128,7 @@ fn split_lines(input : String) -> Array[String] {
 fn parse_tag_line(line : String) -> (String, String)? {
   let chars = line.to_array()
   let len = chars.length()
-  if len < 5 {
+  if len < 4 {
     return None
   }
   if !is_upper_or_digit(chars[0]) || !is_upper_or_digit(chars[1]) {
