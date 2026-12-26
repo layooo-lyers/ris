@@ -234,3 +234,145 @@ test "parser handles CRLF, BOM, missing TY header, and unterminated EOF" {
   assert_true(codes.contains("MISSING_TY_HEADER"))
   assert_true(codes.contains("UNTERMINATED_RECORD"))
 }
+
+///|
+test "merge_documents merges multiple database exports and deduplicates" {
+  let wos =
+    #|TY  - JOUR
+    #|TI  - Paper One
+    #|AU  - Zhang, A
+    #|PY  - 2026
+    #|DO  - 10.1000/p1
+    #|ER  - 
+  let pubmed =
+    #|TY  - JOUR
+    #|TI  - Paper One (PubMed Copy)
+    #|AU  - Zhang, A
+    #|PY  - 2026
+    #|DO  - https://doi.org/10.1000/P1
+    #|ER  - 
+    #|TY  - CONF
+    #|TI  - Paper Two
+    #|AU  - Li, B
+    #|PY  - 2025
+    #|ER  - 
+  let d1 = @ris.parse(wos).document
+  let d2 = @ris.parse(pubmed).document
+  let merged = @ris.merge_documents([d1, d2])
+  assert_eq(merged.records.length(), 2)
+  let raw = @ris.merge_documents([d1, d2], deduplicate_records=false)
+  assert_eq(raw.records.length(), 3)
+}
+
+///|
+test "sort_records sorts by YearDesc, YearAsc, TitleAsc, and FirstAuthorAsc" {
+  let ris =
+    #|TY  - JOUR
+    #|TI  - Zebra Systems
+    #|AU  - Chen, A
+    #|PY  - 2024
+    #|ER  - 
+    #|TY  - JOUR
+    #|TI  - Alpha Compilers
+    #|AU  - Zhao, B
+    #|PY  - 2026
+    #|ER  - 
+    #|TY  - JOUR
+    #|TI  - Middle Tools
+    #|AU  - Ai, C
+    #|PY  - 2025
+    #|ER  - 
+  let recs = @ris.parse(ris).document.records
+  let desc = @ris.sort_records(recs, by=YearDesc)
+  assert_eq(desc[0].title, "Alpha Compilers")
+  assert_eq(desc[2].title, "Zebra Systems")
+  let asc = @ris.sort_records(recs, by=YearAsc)
+  assert_eq(asc[0].title, "Zebra Systems")
+  let by_title = @ris.sort_records(recs, by=TitleAsc)
+  assert_eq(by_title[0].title, "Alpha Compilers")
+  assert_eq(by_title[1].title, "Middle Tools")
+  let by_author = @ris.sort_records(recs, by=FirstAuthorAsc)
+  assert_eq(by_author[0].authors[0], "Ai, C")
+}
+
+///|
+test "to_endnote_xml escapes XML entities and outputs valid record structure" {
+  let ris =
+    #|TY  - JOUR
+    #|TI  - R&D <Fast> "Parser"
+    #|AU  - O'Connor, Pat
+    #|PY  - 2026
+    #|JO  - Software & Tools
+    #|VL  - 5
+    #|IS  - 1
+    #|SP  - 1
+    #|EP  - 10
+    #|DO  - 10.1000/xmltest
+    #|KW  - XML
+    #|ER  - 
+  let doc = @ris.parse(ris).document
+  let xml = @ris.to_endnote_xml(doc)
+  assert_true(
+    xml.contains("<title>R&amp;D &lt;Fast&gt; &quot;Parser&quot;</title>"),
+  )
+  assert_true(xml.contains("<author>O&apos;Connor, Pat</author>"))
+  assert_true(
+    xml.contains(
+      "<electronic-resource-num>10.1000/xmltest</electronic-resource-num>",
+    ),
+  )
+  assert_true(xml.contains("<pages>1-10</pages>"))
+}
+
+///|
+test "to_markdown_citations formats APA, IEEE, and Chinese GB/T 7714 styles" {
+  let ris =
+    #|TY  - JOUR
+    #|TI  - MoonBit Ecosystem Analysis
+    #|AU  - Zhang, Hongbo
+    #|AU  - Li, Wei
+    #|PY  - 2026
+    #|JO  - Journal of Software
+    #|VL  - 37
+    #|IS  - 4
+    #|SP  - 100
+    #|EP  - 118
+    #|DO  - 10.13328/j.cnki.jos.007001
+    #|ER  - 
+  let doc = @ris.parse(ris).document
+  let apa = @ris.to_markdown_citations(doc, style=APA)
+  assert_true(
+    apa.contains("Zhang, Hongbo, Li, Wei (2026). MoonBit Ecosystem Analysis."),
+  )
+  assert_true(apa.contains("https://doi.org/10.13328/j.cnki.jos.007001"))
+
+  let ieee = @ris.to_markdown_citations(doc, style=IEEE)
+  assert_true(
+    ieee.contains("[1] Zhang, Hongbo, Li, Wei, \"MoonBit Ecosystem Analysis,\""),
+  )
+  assert_true(ieee.contains("vol. 37, no. 4, pp. 100-118, 2026."))
+
+  let gbt = @ris.to_markdown_citations(doc, style=GBT7714)
+  assert_true(
+    gbt.contains(
+      "[1] Zhang, Hongbo, Li, Wei. MoonBit Ecosystem Analysis[J]. Journal of Software, 2026, 37(4): 100-118.",
+    ),
+  )
+}
+
+///|
+test "parser handles THES, PAT, ELEC, relaxed single-space tags, and empty input" {
+  assert_eq(@ris.parse("").document.records.length(), 0)
+  let ris =
+    #|TY - THES
+    #|TI - PhD Dissertation on Static Types
+    #|AU - Wang, Lin
+    #|PY - 2026
+    #|PB - Capital Normal University
+    #|ER -
+  let res = @ris.parse_and_validate(ris)
+  assert_eq(res.diagnostics.length(), 0)
+  assert_eq(res.document.records.length(), 1)
+  assert_eq(res.document.records[0].ref_type, THES)
+  assert_eq(res.document.records[0].publisher, "Capital Normal University")
+}

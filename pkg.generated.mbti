@@ -18,6 +18,8 @@ pub fn is_valid_doi(String) -> Bool
 
 pub fn is_valid_issn_or_isbn(String) -> Bool
 
+pub fn merge_documents(Array[RisDocument], deduplicate_records? : Bool) -> RisDocument
+
 pub fn normalize_doi(String) -> String
 
 pub fn parse(String) -> ParseResult
@@ -25,6 +27,8 @@ pub fn parse(String) -> ParseResult
 pub fn parse_and_validate(String) -> ParseResult
 
 pub fn parse_ris_date(String) -> RisDate?
+
+pub fn sort_records(Array[RisRecord], by? : SortBy) -> Array[RisRecord]
 
 pub fn summarize_by_type(RisDocument) -> Array[TypeCount]
 
@@ -38,11 +42,22 @@ pub fn to_csl_json(RisDocument) -> String
 
 pub fn to_csv(RisDocument) -> String
 
+pub fn to_endnote_xml(RisDocument) -> String
+
+pub fn to_markdown_citations(RisDocument, style? : CitationStyle) -> String
+
 pub fn validate(RisDocument) -> Array[Diagnostic]
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum CitationStyle {
+  APA
+  IEEE
+  GBT7714
+}
+
 #derive(Eq, @debug.Debug)
 pub(all) struct Diagnostic {
   severity : Severity
@@ -153,6 +168,14 @@ pub(all) struct RisRecord {
 pub(all) enum Severity {
   Error
   Warning
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SortBy {
+  YearDesc
+  YearAsc
+  TitleAsc
+  FirstAuthorAsc
 }
 
 #derive(Eq, @debug.Debug)
