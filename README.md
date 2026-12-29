@@ -18,9 +18,9 @@ Zero external dependencies · Cross-target (`wasm`, `wasm-gc`, `js`, `native`).
 - **Query & Bibliometric Analytics**:
   - `filter_records` (by reference type, author, title, keyword, year range, DOI presence).
   - `summarize_by_type`, `summarize_by_year`, and `summarize_keywords`.
-- **Multi-Format Export & Citation Formatting (v0.2.0)**:
+- **Multi-Format Export & Bidirectional BibTeX Conversion (v0.2.0–v0.3.0)**:
   - `format_ris`: Lossless canonical RIS round-trip serializer.
-  - `to_bibtex`: Clean BibTeX with auto-generated citation keys.
+  - `to_bibtex` & `from_bibtex`: Full bidirectional **RIS ↔ BibTeX** conversion with auto-generated citation keys.
   - `to_csl_json`: Standard CSL-JSON for Zotero / Pandoc / Citeproc-JS.
   - `to_endnote_xml`: Standard EndNote XML (`<xml><records>...`) directly importable by EndNote & Zotero.
   - `to_markdown_citations`: Ready-to-paste **APA 7th**, **IEEE**, and Chinese national standard **GB/T 7714-2015** reference lists.
