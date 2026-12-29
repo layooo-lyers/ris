@@ -14,6 +14,8 @@ pub fn find_duplicates(RisDocument) -> Array[DuplicateGroup]
 
 pub fn format_ris(RisDocument) -> String
 
+pub fn from_bibtex(String) -> RisDocument
+
 pub fn is_valid_doi(String) -> Bool
 
 pub fn is_valid_issn_or_isbn(String) -> Bool

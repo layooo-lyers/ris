@@ -376,3 +376,42 @@ test "parser handles THES, PAT, ELEC, relaxed single-space tags, and empty input
   assert_eq(res.document.records[0].ref_type, THES)
   assert_eq(res.document.records[0].publisher, "Capital Normal University")
 }
+
+///|
+test "from_bibtex parses BibTeX entries and round-trips to RIS" {
+  let bib =
+    #|@article{zhang2026moonbit,
+    #|  title = {Fast {WebAssembly} Compilation in MoonBit},
+    #|  author = {Zhang, Hongbo and Li, Wei},
+    #|  year = {2026},
+    #|  journal = {Journal of Programming Languages},
+    #|  volume = {14},
+    #|  number = {2},
+    #|  pages = {101--124},
+    #|  doi = {10.1145/3656401},
+    #|  keywords = {MoonBit, WebAssembly; Compiler},
+    #|}
+    #|
+    #|@inproceedings{chen2025tools,
+    #|  title = "Offline Bibliography Pipelines",
+    #|  author = "Chen, Lin",
+    #|  year = 2025,
+    #|  booktitle = {Proc. Academic Tools},
+    #|  pages = {12-20},
+    #|}
+  let doc = @ris.from_bibtex(bib)
+  assert_eq(doc.records.length(), 2)
+  let r0 = doc.records[0]
+  assert_eq(r0.ref_type, JOUR)
+  assert_eq(r0.authors, ["Zhang, Hongbo", "Li, Wei"])
+  assert_eq(r0.start_page, "101")
+  assert_eq(r0.end_page, "124")
+  assert_eq(r0.keywords, ["MoonBit", "WebAssembly", "Compiler"])
+  assert_eq(doc.records[1].ref_type, CONF)
+  assert_eq(doc.records[1].secondary_title, "Proc. Academic Tools")
+  // Round-trip BibTeX -> RIS text -> parse RIS
+  let ris_text = @ris.format_ris(doc)
+  let reparsed = @ris.parse_and_validate(ris_text)
+  assert_eq(reparsed.diagnostics.length(), 0)
+  assert_eq(reparsed.document.records.length(), 2)
+}
