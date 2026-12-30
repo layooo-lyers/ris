@@ -1,0 +1,7 @@
+import {
+  "layooo-lyers/ris",
+}
+
+supported_targets = "js"
+
+pkgtype(kind: "foreign_library")

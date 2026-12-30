@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RIS Academic Bibliography Studio · layooo-lyers/ris</title>
+  <style>
+    :root {
+      --navy: #163a6b;
+      --navy-hover: #1d4b8a;
+      --navy-soft: #eef3fa;
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --border: #dce3ee;
+      --text: #1a2433;
+      --muted: #5a677a;
+      --ok-bg: #edf7f1;
+      --ok-text: #186a3b;
+      --ok-border: #b9e2c9;
+      --err-bg: #fdf0ef;
+      --err-text: #a9261b;
+      --err-border: #f3c1bc;
+      --warn-bg: #fef7e6;
+      --warn-text: #8c5a00;
+      --warn-border: #f3d99d;
+      --radius: 10px;
+      --mono: "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 18px 24px;
+      border-bottom: 3px solid #0e2749;
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: #c9d9ee;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: #ffffff;
+    }
+
+    main {
+      max-width: 1360px;
+      margin: 18px auto 36px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .toolbar {
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .group-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-right: 4px;
+    }
+
+    button,
+    select,
+    .file-btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    button:hover,
+    .file-btn:hover {
+      background: var(--navy-soft);
+      border-color: #b7c8e0;
+    }
+
+    button.primary {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    button.primary:hover {
+      background: var(--navy-hover);
+      border-color: var(--navy-hover);
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+    }
+
+    .segmented button {
+      border: none;
+      border-radius: 0;
+      padding: 6px 12px;
+      background: #ffffff;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .segmented button.active {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #ffffff;
+      user-select: none;
+    }
+
+    .toggle-label input {
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+
+    .file-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .file-btn input {
+      display: none;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 920px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pane {
+      display: flex;
+      flex-direction: column;
+      min-height: 430px;
+    }
+
+    .pane-header {
+      padding: 11px 15px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fafbfd;
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .pane-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .pane-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .pane-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    textarea {
+      flex: 1;
+      width: 100%;
+      min-height: 380px;
+      border: none;
+      resize: vertical;
+      padding: 14px 15px;
+      font-family: var(--mono);
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: var(--text);
+      background: #ffffff;
+      border-radius: 0 0 var(--radius) var(--radius);
+      outline: none;
+    }
+
+    textarea:focus {
+      box-shadow: inset 0 0 0 2px rgba(22, 58, 107, 0.16);
+    }
+
+    textarea[readonly] {
+      background: #fcfdff;
+    }
+
+    .insights {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .kpi {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fafbfd;
+    }
+
+    .kpi-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      border: 1px solid #d3e0f2;
+      font-size: 0.78rem;
+    }
+
+    .status-banner {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .status-ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    .status-err {
+      background: var(--err-bg);
+      color: var(--err-text);
+      border-color: var(--err-border);
+    }
+
+    .status-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .issue-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .issue-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 7px;
+      font-size: 0.83rem;
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .tag-error {
+      background: var(--err-bg);
+      color: var(--err-text);
+      border: 1px solid var(--err-border);
+    }
+
+    .tag-warning {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+
+    .tag-dup {
+      background: var(--navy-soft);
+      color: var(--navy);
+      border: 1px solid #c6d7ee;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>RIS Academic Bibliography Studio</h1>
+        <p>Client-side RIS &amp; BibTeX parser, DOI/ISSN/ISBN checksum validator, deduplicator, and multi-format citation converter</p>
+      </div>
+      <div class="badge">Powered by MoonBit · layooo-lyers/ris v0.5.0</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card toolbar">
+      <div class="toolbar-group">
+        <span class="group-label">Presets</span>
+        <button type="button" data-preset="wos">WoS Journals</button>
+        <button type="button" data-preset="pubmed">PubMed &amp; Conf</button>
+        <button type="button" data-preset="mixed">Mixed Duplicates</button>
+        <button type="button" data-preset="bibtex">BibTeX Sample</button>
+        <button type="button" data-preset="invalid">Checksum Errors</button>
+        <label class="file-btn">
+          Load File
+          <input type="file" id="file-input" accept=".ris,.bib,.txt" />
+        </label>
+      </div>
+
+      <div class="toolbar-group">
+        <span class="group-label">Input</span>
+        <div class="segmented" role="group" aria-label="Input format">
+          <button type="button" id="mode-ris" class="active">RIS</button>
+          <button type="button" id="mode-bibtex">BibTeX</button>
+        </div>
+
+        <span class="group-label" style="margin-left: 6px;">Output</span>
+        <select id="format-select" aria-label="Output format">
+          <option value="gbt7714">GB/T 7714-2015</option>
+          <option value="apa">APA 7th</option>
+          <option value="ieee">IEEE</option>
+          <option value="bibtex">BibTeX</option>
+          <option value="csl-json">CSL-JSON</option>
+          <option value="endnote-xml">EndNote XML</option>
+          <option value="csv">CSV</option>
+          <option value="ris">Canonical RIS</option>
+        </select>
+
+        <label class="toggle-label">
+          <input type="checkbox" id="dedup-toggle" checked />
+          Deduplicate
+        </label>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="card pane">
+        <div class="pane-header">
+          <div>
+            <span class="pane-title" id="input-title">RIS Input</span>
+            <span class="pane-meta" id="input-meta"></span>
+          </div>
+          <div class="pane-actions">
+            <button type="button" id="clear-btn">Clear</button>
+          </div>
+        </div>
+        <textarea id="input-area" spellcheck="false" placeholder="Paste RIS or BibTeX records here..."></textarea>
+      </div>
+
+      <div class="card pane">
+        <div class="pane-header">
+          <div>
+            <span class="pane-title" id="output-title">Formatted Output</span>
+            <span class="pane-meta" id="output-meta"></span>
+          </div>
+          <div class="pane-actions">
+            <button type="button" id="copy-btn">Copy</button>
+            <button type="button" class="primary" id="download-btn">Download</button>
+          </div>
+        </div>
+        <textarea id="output-area" readonly spellcheck="false"></textarea>
+      </div>
+    </section>
+
+    <section class="card insights">
+      <div id="status-banner" class="status-banner status-ok">Loading MoonBit engine...</div>
+
+      <div class="kpi-grid" id="kpi-grid"></div>
+
+      <div class="chip-row" id="breakdown-row"></div>
+
+      <ul class="issue-list" id="issue-list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    Runs 100% locally in your browser via MoonBit-compiled JavaScript (<code>web/ris_web.js</code>) · Apache-2.0
+  </footer>
+
+  <script type="module">
+    import { ris_convert, ris_validate_json } from "./ris_web.js";
+
+    const PRESETS = {
+      wos: {
+        fromBibtex: false,
+        content: `TY  - JOUR
+TI  - Fast WebAssembly Compilation and Whole-Program Optimization in MoonBit
+AU  - Zhang, Hongbo
+AU  - Li, Wei
+AU  - Chen, Yu
+PY  - 2026/05/12
+JO  - ACM Transactions on Programming Languages and Systems
+VL  - 48
+IS  - 2
+SP  - 101
+EP  - 134
+DO  - https://doi.org/10.1145/3656401
+SN  - 0164-0925
+KW  - MoonBit
+KW  - WebAssembly
+KW  - Compiler Optimization
+AB  - We present a deterministic compiler architecture designed for WebAssembly GC and native targets.
+PB  - Association for Computing Machinery
+ER  - 
+
+TY  - JOUR
+TI  - Reproducible Bibliometric Workflows for Large-Scale Systematic Reviews
+AU  - Smith, Jane
+AU  - O'Connor, Patrick
+AU  - Takahashi, Kenji
+PY  - 2025/09/01
+JO  - Scientometrics
+VL  - 130
+IS  - 9
+SP  - 4821
+EP  - 4849
+DO  - 10.1007/s11192-025-05102-8
+SN  - 0138-9130
+KW  - Bibliometrics
+KW  - Systematic Review
+KW  - RIS Format
+AB  - Systematic reviews routinely aggregate exports from Web of Science, PubMed, Scopus, and regional indices.
+PB  - Springer Nature
+ER  - `,
+      },
+      pubmed: {
+        fromBibtex: false,
+        content: `TY  - CONF
+TI  - Offline Bibliography Pipelines for Cross-Platform Research Tools
+AU  - Chen, Lin
+AU  - Patel, Aarav
+PY  - 2025/11/06
+T2  - Proceedings of the International Workshop on Academic Software Engineering
+SP  - 12
+EP  - 24
+DO  - 10.1109/ASEW.2025.00014
+SN  - 978-0-306-40615-7
+KW  - RIS
+KW  - BibTeX
+PB  - IEEE Computer Society
+ER  - 
+
+TY  - CPAPER
+TI  - Automated Clinical Trial Screening from PubMed RIS Exports
+AU  - Kim, Ji-Hoon
+AU  - Alvarez, Sofia
+PY  - 2025/06/20
+T2  - AMIA Annual Symposium Proceedings
+VL  - 2025
+SP  - 540
+EP  - 549
+DO  - 10.1093/jamia/ocaf042
+SN  - 1942-597X
+KW  - PubMed
+KW  - Clinical Trials
+N1  - PMID: 40123456; PMCID: PMC11987654
+ER  - 
+
+TY  - STD
+TI  - Information and Documentation - Rules for Bibliographic References and Citations to Information Resources (GB/T 7714-2015)
+AU  - Standardization Administration of China
+PY  - 2015/05/15
+PB  - Standards Press of China
+CY  - Beijing
+KW  - Citation Standard
+KW  - GB/T 7714
+ER  - `,
+      },
+      mixed: {
+        fromBibtex: false,
+        content: `TY  - JOUR
+TI  - Deep Learning for Automated Abstract Screening in Systematic Reviews
+AU  - Zhou, Kai
+AU  - Sun, Mei
+PY  - 2025/03/10
+JO  - Journal of Biomedical Informatics
+VL  - 163
+SP  - 104789
+EP  - 104799
+DO  - https://doi.org/10.1016/j.jbi.2025.104789
+SN  - 1532-0464
+KW  - Systematic Review
+KW  - Machine Learning
+AB  - Record exported from Web of Science with full DOI URL prefix.
+ER  - 
+
+TY  - JOUR
+TI  - Deep Learning for Automated Abstract Screening in Systematic Reviews [PubMed Copy]
+AU  - Zhou, K.
+AU  - Sun, M.
+PY  - 2025
+JO  - J Biomed Inform
+VL  - 163
+SP  - 104789
+EP  - 104799
+DO  - DOI: 10.1016/J.JBI.2025.104789
+SN  - 1532-0464
+KW  - Systematic Review
+KW  - PubMed
+AB  - Duplicate record exported from PubMed with uppercase DOI and prefix.
+ER  - 
+
+TY  - CONF
+TI  - Cross-Database Literature Deduplication: Benchmarks and Heuristics!
+AU  - Wu, Hao
+AU  - Lin, Yue
+PY  - 2024/10/14
+T2  - Proc. Joint Conference on Digital Libraries (JCDL)
+SP  - 88
+EP  - 97
+KW  - Deduplication
+ER  - 
+
+TY  - CONF
+TI  - cross database literature deduplication benchmarks and heuristics
+AU  - Wu, Hao
+AU  - Lin, Yue
+PY  - 2024
+T2  - JCDL 2024
+SP  - 88
+EP  - 97
+KW  - Deduplication
+ER  - 
+
+TY  - BOOK
+TI  - Types and Programming Languages
+AU  - Pierce, Benjamin C.
+PY  - 2002
+PB  - MIT Press
+CY  - Cambridge, MA
+SN  - 0-262-16209-1
+KW  - Type Systems
+ER  - `,
+      },
+      bibtex: {
+        fromBibtex: true,
+        content: `@article{knuth1984literate,
+  title = {Literate Programming},
+  author = {Knuth, Donald E.},
+  journal = {The Computer Journal},
+  year = {1984},
+  volume = {27},
+  number = {2},
+  pages = {97--111},
+  doi = {10.1093/comjnl/27.2.97},
+  issn = {0010-4620},
+  keywords = {Literate Programming, Software Documentation},
+}
+
+@inproceedings{wadler1989theorems,
+  title = {Theorems for Free!},
+  author = {Wadler, Philip},
+  booktitle = {Proceedings of the Fourth International Conference on Functional Programming Languages and Computer Architecture},
+  year = {1989},
+  pages = {347--359},
+  doi = {10.1145/99370.99404},
+}`,
+      },
+      invalid: {
+        fromBibtex: false,
+        content: `TY  - JOUR
+TI  - Sample Record with Invalid DOI and ISSN Check Digit
+AU  - Doe, Jane
+PY  - 2026
+JO  - Journal of Testing
+SP  - 120
+EP  - 100
+DO  - invalid-doi-string
+SN  - 0378-5959
+SN  - 978-0-306-40615-0
+ER  - `,
+      },
+    };
+
+    const EXTENSIONS = {
+      ris: "ris",
+      bibtex: "bib",
+      "csl-json": "json",
+      "endnote-xml": "xml",
+      csv: "csv",
+      apa: "md",
+      ieee: "md",
+      gbt7714: "md",
+    };
+
+    const inputArea = document.getElementById("input-area");
+    const outputArea = document.getElementById("output-area");
+    const inputTitle = document.getElementById("input-title");
+    const inputMeta = document.getElementById("input-meta");
+    const outputMeta = document.getElementById("output-meta");
+    const modeRisBtn = document.getElementById("mode-ris");
+    const modeBibtexBtn = document.getElementById("mode-bibtex");
+    const formatSelect = document.getElementById("format-select");
+    const dedupToggle = document.getElementById("dedup-toggle");
+    const statusBanner = document.getElementById("status-banner");
+    const kpiGrid = document.getElementById("kpi-grid");
+    const breakdownRow = document.getElementById("breakdown-row");
+    const issueList = document.getElementById("issue-list");
+    const copyBtn = document.getElementById("copy-btn");
+    const downloadBtn = document.getElementById("download-btn");
+    const clearBtn = document.getElementById("clear-btn");
+    const fileInput = document.getElementById("file-input");
+
+    let fromBibtex = false;
+
+    function setMode(isBibtex) {
+      fromBibtex = isBibtex;
+      modeRisBtn.classList.toggle("active", !isBibtex);
+      modeBibtexBtn.classList.toggle("active", isBibtex);
+      inputTitle.textContent = isBibtex ? "BibTeX Input" : "RIS Input";
+      update();
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function update() {
+      const text = inputArea.value;
+      const format = formatSelect.value;
+      const dedup = dedupToggle.checked;
+
+      const lines = text ? text.split(/\r?\n/).length : 0;
+      inputMeta.textContent = ` · ${lines} lines`;
+
+      const converted = ris_convert(text, format, fromBibtex, dedup);
+      outputArea.value = converted;
+      outputMeta.textContent = ` · ${converted.length} chars`;
+
+      const report = JSON.parse(ris_validate_json(text, fromBibtex));
+      const s = report.stats;
+
+      if (report.error_count > 0) {
+        statusBanner.className = "status-banner status-err";
+        statusBanner.textContent = `Validation failed: ${report.error_count} error(s), ${report.warning_count} warning(s) across ${s.record_count} record(s).`;
+      } else if (report.warning_count > 0) {
+        statusBanner.className = "status-banner status-warn";
+        statusBanner.textContent = `Validated ${s.record_count} record(s) with 0 errors and ${report.warning_count} warning(s).`;
+      } else {
+        statusBanner.className = "status-banner status-ok";
+        statusBanner.textContent = `All ${s.record_count} record(s) passed DOI/ISSN/ISBN & metadata validation (0 errors, 0 warnings).`;
+      }
+
+      const yearRange =
+        s.earliest_year !== null && s.latest_year !== null
+          ? `${s.earliest_year}–${s.latest_year}`
+          : "N/A";
+
+      kpiGrid.innerHTML = [
+        ["Records", s.record_count],
+        ["With DOI", s.with_doi_count],
+        ["With Abstract", s.with_abstract_count],
+        ["Unique Authors", s.unique_author_count],
+        ["Year Range", yearRange],
+        ["Duplicate Groups", s.duplicate_group_count],
+      ]
+        .map(
+          ([label, val]) =>
+            `<div class="kpi"><div class="kpi-label">${label}</div><div class="kpi-value">${val}</div></div>`
+        )
+        .join("");
+
+      const chips = [];
+      for (const item of report.by_type) {
+        chips.push(`<span class="chip"><strong>${escapeHtml(item.type)}</strong> ${item.count}</span>`);
+      }
+      for (const kw of report.top_keywords.slice(0, 6)) {
+        chips.push(`<span class="chip">#${escapeHtml(kw.keyword)} (${kw.count})</span>`);
+      }
+      breakdownRow.innerHTML = chips.join("");
+
+      const items = [];
+      for (const issue of report.issues) {
+        const cls = issue.severity === "error" ? "tag-error" : "tag-warning";
+        items.push(
+          `<li class="issue-item">
+            <span class="tag ${cls}">${escapeHtml(issue.severity.toUpperCase())}</span>
+            <span class="tag">${escapeHtml(issue.code)}</span>
+            <span>Line ${issue.line}: ${escapeHtml(issue.message)}</span>
+          </li>`
+        );
+      }
+      for (const dup of report.duplicates) {
+        items.push(
+          `<li class="issue-item">
+            <span class="tag tag-dup">DUPLICATE</span>
+            <span>Matched ${dup.count} records by <strong>${escapeHtml(dup.reason)}</strong>: <code>${escapeHtml(dup.key)}</code></span>
+          </li>`
+        );
+      }
+      issueList.innerHTML = items.join("");
+    }
+
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const preset = PRESETS[btn.dataset.preset];
+        if (!preset) return;
+        inputArea.value = preset.content;
+        setMode(preset.fromBibtex);
+      });
+    });
+
+    modeRisBtn.addEventListener("click", () => setMode(false));
+    modeBibtexBtn.addEventListener("click", () => setMode(true));
+    formatSelect.addEventListener("change", update);
+    dedupToggle.addEventListener("change", update);
+    inputArea.addEventListener("input", update);
+
+    clearBtn.addEventListener("click", () => {
+      inputArea.value = "";
+      update();
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(outputArea.value);
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => (copyBtn.textContent = "Copy"), 1500);
+      } catch {
+        outputArea.select();
+        document.execCommand("copy");
+      }
+    });
+
+    downloadBtn.addEventListener("click", () => {
+      const format = formatSelect.value;
+      const ext = EXTENSIONS[format] || "txt";
+      const blob = new Blob([outputArea.value], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `bibliography.${ext}`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    fileInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const text = await file.text();
+      inputArea.value = text;
+      setMode(file.name.toLowerCase().endsWith(".bib"));
+    });
+
+    // Load default preset on startup
+    inputArea.value = PRESETS.mixed.content;
+    setMode(false);
+  </script>
+</body>
+</html>
