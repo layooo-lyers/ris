@@ -23,7 +23,9 @@ Academic researchers and systematic review pipelines routinely aggregate `.ris` 
 | `bibtex_import.mbt` | `from_bibtex` parser supporting nested braces, quoted strings, bare years, and `(` / `{` delimiters for bidirectional BibTeX ↔ RIS workflows |
 | `advanced.mbt` | `merge_documents`, stable `sort_records`, `to_endnote_xml` (with XML entity escaping), and `to_markdown_citations` (`APA`, `IEEE`, `GBT7714`) |
 | `ris.mbt` | High-level entry points `parse_and_validate` and `RisDocument::stats` (`BibliographyStats`) |
-| `cmd/main/main.mbt` | Executable end-to-end demo showcasing parsing, validation, deduplication, and BibTeX/CSL-JSON export |
+| `cmd/main/main.mbt` | Full native CLI (`ris`) built with `@argparse.Command` supporting validation, stats, deduplication, sorting, stdin/stdout, BibTeX import, and 8 output formats |
+| `cmd/web/main.mbt` | JS foreign library exporting `ris_convert` and `ris_validate_json` for the browser studio |
+| `web/index.html` | Interactive **RIS Academic Bibliography Studio** powered directly by MoonBit-compiled `web/ris_web.js` |
 
 ## Public API Quick Reference
 
@@ -94,6 +96,62 @@ test "quick start" {
 }
 ```
 
+## Native CLI (`cmd/main`)
+
+`layooo-lyers/ris` ships with a full-featured native CLI (`v0.5.0`) supporting file and stdin (`-`) pipelines:
+
+```bash
+# Build the native CLI
+moon build cmd/main --target native --release
+
+# Validate RIS records (DOI syntax, ISSN/ISBN-10/ISBN-13 check digits, page ranges; exits 1 on errors)
+moon run cmd/main --target native -- --check examples/wos_journals.ris
+
+# Print bibliography statistics, type/year breakdowns, duplicate groups, and top keywords
+moon run cmd/main --target native -- --stats examples/mixed_databases_duplicates.ris
+
+# Deduplicate, sort by year descending, and format as GB/T 7714-2015 citations
+moon run cmd/main --target native -- --dedup --sort --to gbt7714 examples/mixed_databases_duplicates.ris
+
+# Convert RIS to BibTeX, CSL-JSON, EndNote XML, CSV, APA, IEEE, or canonical RIS
+moon run cmd/main --target native -- --to bibtex -o refs.bib examples/wos_journals.ris
+moon run cmd/main --target native -- --to csl-json examples/pubmed_conferences.ris
+
+# Import BibTeX from stdin and convert to APA 7th citations
+cat refs.bib | moon run cmd/main --target native -- --from-bibtex --to apa -
+```
+
+**CLI Flags & Options:**
+
+| Flag / Option | Description |
+| --- | --- |
+| `-c, --check` | Validate RIS/BibTeX records including DOI/ISSN/ISBN checksums (exit 1 on errors) |
+| `-s, --stats` | Print bibliography statistics, type/year breakdowns, and top keywords |
+| `-d, --dedup` | Deduplicate records by normalized DOI or `(title, year, first_author)` |
+| `--sort` | Sort records by publication year descending |
+| `--from-bibtex` | Parse input as BibTeX instead of RIS |
+| `-t, --to <fmt>` | Output format: `ris` (default), `bibtex`, `csl-json`, `endnote-xml`, `csv`, `apa`, `ieee`, `gbt7714` |
+| `-o, --output <path>` | Write output to file path (omit or `-` for stdout) |
+| `<input>` | Input `.ris` / `.bib` file path, or `-` to read from stdin |
+
+## Interactive Web Playground (`web/`)
+
+`web/index.html` is a zero-backend **RIS Academic Bibliography Studio** powered directly by MoonBit compiled to JavaScript (`cmd/web` → `web/ris_web.js`):
+
+- Preset academic datasets (`WoS Journals`, `PubMed & Conf`, `Mixed Duplicates`, `BibTeX Sample`, `Checksum Errors`) and local `.ris`/`.bib` file upload
+- Live `RIS` / `BibTeX` input mode toggle, `Deduplicate` switch, and 8 output formats (`GB/T 7714-2015`, `APA 7th`, `IEEE`, `BibTeX`, `CSL-JSON`, `EndNote XML`, `CSV`, `Canonical RIS`)
+- Real-time DOI/ISSN/ISBN checksum diagnostics, duplicate group detection, and bibliometric KPI cards
+- One-click Copy and Download
+
+```bash
+# Rebuild the MoonBit JS bundle
+moon build cmd/web --target js --release
+cp _build/js/release/build/cmd/web/web.js web/ris_web.js
+
+# Serve locally and open web/index.html
+python -m http.server 8080 -d web
+```
+
 ## Real-World Examples (`examples/`)
 
 The `examples/` directory provides three realistic RIS datasets covering common academic workflows:
@@ -114,8 +172,8 @@ moon check --deny-warn
 # Run the full test suite across all 4 targets (wasm, wasm-gc, js, native)
 moon test --target all
 
-# Run the built-in CLI demo
-moon run cmd/main
+# Run the native CLI
+moon run cmd/main --target native -- --stats examples/wos_journals.ris
 ```
 
 ## License
