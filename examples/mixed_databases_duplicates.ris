@@ -1,0 +1,82 @@
+TY  - JOUR
+TI  - Deep Learning for Automated Abstract Screening in Systematic Reviews
+AU  - Zhou, Kai
+AU  - Sun, Mei
+PY  - 2025/03/10
+JO  - Journal of Biomedical Informatics
+VL  - 163
+SP  - 104789
+EP  - 104799
+DO  - https://doi.org/10.1016/j.jbi.2025.104789
+SN  - 1532-0464
+KW  - Systematic Review
+KW  - Machine Learning
+AB  - Record exported from Web of Science with full DOI URL prefix.
+ER  - 
+
+TY  - JOUR
+TI  - Deep Learning for Automated Abstract Screening in Systematic Reviews [PubMed Copy]
+AU  - Zhou, K.
+AU  - Sun, M.
+PY  - 2025
+JO  - J Biomed Inform
+VL  - 163
+SP  - 104789
+EP  - 104799
+DO  - DOI: 10.1016/J.JBI.2025.104789
+SN  - 1532-0464
+KW  - Systematic Review
+KW  - PubMed
+AB  - Duplicate record exported from PubMed with uppercase DOI and prefix.
+ER  - 
+
+TY  - CONF
+TI  - Cross-Database Literature Deduplication: Benchmarks and Heuristics!
+AU  - Wu, Hao
+AU  - Lin, Yue
+PY  - 2024/10/14
+T2  - Proc. Joint Conference on Digital Libraries (JCDL)
+SP  - 88
+EP  - 97
+KW  - Deduplication
+KW  - Digital Libraries
+AB  - Conference paper without DOI exported from Scopus.
+ER  - 
+
+TY  - CONF
+TI  - cross database literature deduplication benchmarks and heuristics
+AU  - Wu, Hao
+AU  - Lin, Yue
+PY  - 2024
+T2  - JCDL 2024
+SP  - 88
+EP  - 97
+KW  - Deduplication
+AB  - Duplicate record without DOI exported from Google Scholar with normalized title match.
+ER  - 
+
+TY  - BOOK
+TI  - Types and Programming Languages
+AU  - Pierce, Benjamin C.
+PY  - 2002
+PB  - MIT Press
+CY  - Cambridge, MA
+SN  - 0-262-16209-1
+KW  - Type Systems
+KW  - Programming Languages
+ER  - 
+
+TY  - CHAP
+TI  - Reference Management in Reproducible Computational Research
+AU  - Brown, Clara
+ED  - Davis, Robert
+PY  - 2026/01/20
+T2  - Handbook of Open Science Infrastructure
+SP  - 45
+EP  - 72
+DO  - 10.1007/978-3-031-12345-6_3
+SN  - 978-0-306-40615-7
+PB  - Springer
+KW  - Open Science
+KW  - Reference Management
+ER  - 

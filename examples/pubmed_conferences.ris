@@ -1,0 +1,86 @@
+TY  - CONF
+TI  - Offline Bibliography Pipelines for Cross-Platform Research Tools
+AU  - Chen, Lin
+AU  - Patel, Aarav
+PY  - 2025/11/06
+T2  - Proceedings of the International Workshop on Academic Software Engineering
+SP  - 12
+EP  - 24
+DO  - 10.1109/ASEW.2025.00014
+SN  - 978-0-306-40615-7
+KW  - RIS
+KW  - BibTeX
+KW  - Academic Tools
+AB  - We demonstrate a zero-dependency library compiling to Wasm, JS, and native binaries for offline citation processing.
+PB  - IEEE Computer Society
+CY  - San Francisco, CA
+LA  - English
+ER  - 
+
+TY  - CPAPER
+TI  - Automated Clinical Trial Screening from PubMed RIS Exports
+AU  - Kim, Ji-Hoon
+AU  - Alvarez, Sofia
+PY  - 2025/06/20
+T2  - AMIA Annual Symposium Proceedings
+VL  - 2025
+SP  - 540
+EP  - 549
+DO  - 10.1093/jamia/ocaf042
+SN  - 1942-597X
+KW  - PubMed
+KW  - Clinical Trials
+KW  - Evidence Synthesis
+AB  - High-recall literature searches in PubMed often yield thousands of records requiring rapid deduplication and validation.
+UR  - https://pubmed.ncbi.nlm.nih.gov/40123456/
+N1  - PMID: 40123456; PMCID: PMC11987654
+LA  - English
+ER  - 
+
+TY  - THES
+TI  - Static Verification and Bidirectional Serialization of Bibliographic Formats
+AU  - Liu, Jiaqi
+PY  - 2026/05
+PB  - Peking University
+CY  - Beijing
+KW  - Bibliography
+KW  - Static Analysis
+KW  - GB/T 7714
+AB  - This dissertation investigates formal grammars and validation rules for RIS, BibTeX, EndNote XML, and CSL-JSON.
+LA  - Chinese
+ER  - 
+
+TY  - RPRT
+TI  - Open Metadata Interoperability Guidelines for Institutional Repositories
+AU  - Garcia, Elena
+AU  - Nguyen, Minh
+PY  - 2024/08/15
+PB  - Open Research Metadata Consortium
+CY  - Geneva
+UR  - https://example.org/reports/open-metadata-2024.pdf
+KW  - Metadata
+KW  - Interoperability
+KW  - Open Science
+LA  - English
+ER  - 
+
+TY  - STD
+TI  - Information and Documentation - Rules for Bibliographic References and Citations to Information Resources (GB/T 7714-2015)
+AU  - Standardization Administration of China
+PY  - 2015/05/15
+PB  - Standards Press of China
+CY  - Beijing
+KW  - Citation Standard
+KW  - GB/T 7714
+LA  - Chinese
+ER  - 
+
+TY  - ELEC
+TI  - Citation Style Language 1.0.2 Specification
+AU  - Zelle, Rintze M.
+PY  - 2023/01/10
+UR  - https://docs.citationstyles.org/en/stable/specification.html
+KW  - CSL-JSON
+KW  - Citation Style Language
+LA  - English
+ER  - 

@@ -1,0 +1,92 @@
+TY  - JOUR
+TI  - Fast WebAssembly Compilation and Whole-Program Optimization in MoonBit
+AU  - Zhang, Hongbo
+AU  - Li, Wei
+AU  - Chen, Yu
+PY  - 2026/05/12
+JO  - ACM Transactions on Programming Languages and Systems
+VL  - 48
+IS  - 2
+SP  - 101
+EP  - 134
+DO  - https://doi.org/10.1145/3656401
+SN  - 0164-0925
+KW  - MoonBit
+KW  - WebAssembly
+KW  - Compiler Optimization
+KW  - Static Typing
+AB  - We present a deterministic compiler architecture designed for WebAssembly GC and native targets.
+Our pipeline eliminates dead modules and performs aggressive monomorphization with sub-second incremental rebuilds.
+UR  - https://dl.acm.org/doi/10.1145/3656401
+PB  - Association for Computing Machinery
+CY  - New York, NY
+LA  - English
+UT  - WOS:001245678900001
+ER  - 
+
+TY  - JOUR
+TI  - Reproducible Bibliometric Workflows for Large-Scale Systematic Reviews
+AU  - Smith, Jane
+AU  - O'Connor, Patrick
+AU  - Takahashi, Kenji
+PY  - 2025/09/01
+JO  - Scientometrics
+VL  - 130
+IS  - 9
+SP  - 4821
+EP  - 4849
+DO  - 10.1007/s11192-025-05102-8
+SN  - 0138-9130
+KW  - Bibliometrics
+KW  - Systematic Review
+KW  - RIS Format
+KW  - Deduplication
+AB  - Systematic reviews routinely aggregate exports from Web of Science, PubMed, Scopus, and regional indices.
+This article evaluates deterministic identifier normalization and cross-database deduplication strategies.
+PB  - Springer Nature
+LA  - English
+UT  - WOS:001198765400012
+ER  - 
+
+TY  - JOUR
+TI  - Memory-Safe Parsing of Semi-Structured Academic Metadata
+AU  - Wang, Lin
+AU  - Zhao, Ming
+PY  - 2024/11/18
+JO  - Journal of Systems and Software
+VL  - 217
+IS  - 11
+SP  - 112145
+EP  - 112160
+DO  - https://dx.doi.org/10.1016/j.jss.2024.112145
+SN  - 0164-1212
+KW  - Parser
+KW  - Academic Metadata
+KW  - Software Engineering
+AB  - Legacy bibliographic formats such as RIS and BibTeX exhibit wide dialect variation across publishers.
+We formalize a single-pass state machine with line-accurate diagnostics and lossless round-trip serialization.
+PB  - Elsevier
+LA  - English
+UT  - WOS:001132109800004
+ER  - 
+
+TY  - JOUR
+TI  - Citation Graph Analytics Using Embedded WebAssembly Modules
+AU  - Muller, Elena
+AU  - Rossi, Marco
+PY  - 2026/02/04
+JO  - Information Processing & Management
+VL  - 63
+IS  - 1
+SP  - 15
+EP  - 38
+DO  - 10.1016/j.ipm.2025.103912
+SN  - 0306-4573
+KW  - Citation Analysis
+KW  - WebAssembly
+KW  - Bibliometrics
+AB  - Browser-native execution of bibliometric analytics enables privacy-preserving literature screening without server uploads.
+PB  - Elsevier
+LA  - English
+UT  - WOS:001256789000009
+ER  - 
