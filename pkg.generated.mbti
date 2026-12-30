@@ -54,6 +54,16 @@ pub fn validate(RisDocument) -> Array[Diagnostic]
 
 // Types and methods
 #derive(Eq, @debug.Debug)
+pub(all) struct BibliographyStats {
+  record_count : Int32
+  with_doi_count : Int32
+  with_abstract_count : Int32
+  unique_author_count : Int32
+  earliest_year : Int32?
+  latest_year : Int32?
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) enum CitationStyle {
   APA
   IEEE
@@ -139,6 +149,7 @@ pub(all) struct RisDate {
 pub(all) struct RisDocument {
   records : Array[RisRecord]
 }
+pub fn RisDocument::stats(Self) -> BibliographyStats
 
 #derive(Eq, @debug.Debug)
 pub(all) struct RisRecord {

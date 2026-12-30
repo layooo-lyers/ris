@@ -415,3 +415,28 @@ test "from_bibtex parses BibTeX entries and round-trips to RIS" {
   assert_eq(reparsed.diagnostics.length(), 0)
   assert_eq(reparsed.document.records.length(), 2)
 }
+
+///|
+test "RisDocument::stats computes record counts, unique authors, and year span" {
+  let ris =
+    #|TY  - JOUR
+    #|TI  - Paper 1
+    #|AU  - Zhang, Wei
+    #|AU  - Li, Ming
+    #|PY  - 2022
+    #|DO  - 10.1000/a1
+    #|AB  - Abstract one.
+    #|ER  - 
+    #|TY  - CONF
+    #|TI  - Paper 2
+    #|AU  - zhang, wei
+    #|PY  - 2026
+    #|ER  - 
+  let st = @ris.parse(ris).document.stats()
+  assert_eq(st.record_count, 2)
+  assert_eq(st.with_doi_count, 1)
+  assert_eq(st.with_abstract_count, 1)
+  assert_eq(st.unique_author_count, 2)
+  assert_eq(st.earliest_year, Some(2022))
+  assert_eq(st.latest_year, Some(2026))
+}
